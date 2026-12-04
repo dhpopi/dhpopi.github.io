@@ -1,458 +1,519 @@
-/* =========================
-   Global: typography & width
-   ========================= */
-
-/* 让阅读宽度更舒服：不至于太窄 */
-.main {
-  max-width: 860px;
+:root {
+  --gap: clamp(18px, 4vw, 32px);
+  --nav-width: 960px;
+  --main-width: 960px;
+  --reading-width: 720px;
+  --theme: #fbf8f3;
+  --entry: #fffdf9;
+  --primary: #28221e;
+  --secondary: #6e6056;
+  --tertiary: #e5d9ce;
+  --content: #40352e;
+  --code-bg: #f4ece3;
+  --border: #e5d9ce;
+  --accent: #a64025;
+  --accent-ink: #fffaf5;
+  --accent-soft: #f6e8de;
+  --art-grid: #e8cec0;
+  --art-shadow: rgb(104 59 38 / 16%);
 }
 
-/* 让正文行距更好读一点 */
-.post-content {
-  line-height: 1.85;
+:root[data-theme="dark"] {
+  --theme: #1c1917;
+  --entry: #25201d;
+  --primary: #f5ece4;
+  --secondary: #bfb1a5;
+  --tertiary: #473a33;
+  --content: #e2d6cd;
+  --code-bg: #302720;
+  --border: #443832;
+  --accent: #f3a17e;
+  --accent-ink: #2b1911;
+  --accent-soft: #37271f;
+  --art-grid: #54382b;
+  --art-shadow: rgb(0 0 0 / 26%);
 }
 
-/* =========================
-   Home: list style (minimal)
-   ========================= */
-
-.post-entry {
-  border: none;
-  box-shadow: none;
-  padding: 0.75rem 0;
+body.list {
+  background: var(--theme);
 }
 
-.post-entry .entry-header h2 {
-  line-height: 1.25;
+body {
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-/* 如果你首页是自定义 index.html 的列表，这些类可能用不到，留着也无害 */
-.home-posts {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 1rem 1.2rem 3rem;
+:where(a, button, summary):focus-visible,
+.toc summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.home-post {
-  padding: 1.1rem 0;
-  border-bottom: 1px solid rgba(0,0,0,.08);
-}
-.dark .home-post {
-  border-bottom-color: rgba(255,255,255,.12);
+.header {
+  border-bottom: 1px solid var(--border);
 }
 
-.home-post-title {
-  margin: 0 0 .35rem;
-  line-height: 1.2;
-}
-.home-post-title a { text-decoration: none; }
-.home-post-title a:hover { text-decoration: underline; }
-
-.home-post-meta {
-  font-size: .92rem;
-  opacity: .8;
+.nav {
+  min-height: 65px;
+  align-items: center;
 }
 
-.home-post-summary {
-  margin: .6rem 0 0;
-  line-height: 1.75;
-  opacity: .9;
+.logo a {
+  font-size: 23px;
+  letter-spacing: -0.045em;
 }
 
-/* =========================
-   Post: right cover (your single.html)
-   ========================= */
-
-/* 关键：给右侧小封面留空间 */
-.post-single .post-header {
-  position: relative;
-  padding-right: 360px;
+#theme-toggle {
+  display: grid;
+  min-width: 32px;
+  min-height: 36px;
+  place-items: center;
+  color: var(--secondary);
 }
 
-/* 右侧小封面盒子 */
-.post-single .right-cover {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 320px;
-  height: 220px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(0,0,0,.10);
-}
-.dark .post-single .right-cover {
-  border-color: rgba(255,255,255,.14);
+#theme-toggle:hover,
+#menu a:hover,
+#menu .active {
+  color: var(--accent);
 }
 
-.post-single .right-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+#menu {
+  gap: clamp(12px, 3vw, 26px);
+  overflow: visible;
 }
 
-/* 移动端：封面回到标题下方 */
-@media (max-width: 860px) {
-  .post-single .post-header { padding-right: 0; }
-  .post-single .right-cover {
-    position: static;
-    width: 100%;
-    height: 260px;
-    margin-top: 1rem;
-  }
+#menu li + li {
+  margin-inline-start: 0;
 }
 
-/* =========================
-   TOC: compact + no overlap
-   ========================= */
-
-/* 桌面端：TOC 给右侧封面让位，避免重叠 */
-@media (min-width: 861px) {
-  .post-single .toc {
-    margin-right: 360px;
-  }
+#menu a {
+  font-size: 15px;
 }
 
-/* TOC 更克制 */
-.toc details {
-  border-radius: 12px;
+#menu .active {
+  padding-block-end: 4px;
 }
 
-.toc summary {
-  font-size: 0.95rem;
-  opacity: 0.85;
+.footer {
+  color: var(--secondary);
 }
 
-.toc ul { margin-top: 0.5rem; }
-.toc li { margin: 0.25rem 0; line-height: 1.35; }
-
-.toc a {
-  text-decoration: none;
-  opacity: 0.85;
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 68px);
+  padding-block: clamp(22px, 4.5vw, 52px) clamp(30px, 5vw, 60px);
 }
-.toc a:hover {
-  opacity: 1;
+
+.home-greeting {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font: 600 16px/1.4 ui-monospace, Consolas, monospace;
+}
+
+.home-intro h1 {
+  margin-bottom: 17px;
+  font-size: clamp(3.6rem, 9vw, 6rem);
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.home-description {
+  color: var(--content);
+  font-size: clamp(17px, 2.1vw, 21px);
+  line-height: 1.7;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 25px;
+}
+
+.home-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.home-cta:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* =========================
-   Meta: inline tags (nice look)
-   ========================= */
+.home-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  list-style: none;
+}
+
+.home-socials a {
+  display: grid;
+  width: 36px;
+  height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--secondary);
+}
+
+.home-socials a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.home-socials svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.home-art {
+  justify-self: end;
+  width: min(100%, 376px);
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background-color: var(--accent-soft);
+  background-image:
+    linear-gradient(to right, var(--art-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--art-grid) 1px, transparent 1px);
+  background-position: center;
+  background-size: 23px 23px;
+}
+
+.home-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px var(--art-shadow);
+}
+
+.home-posts {
+  scroll-margin-top: 24px;
+}
+
+.home-posts > h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+  font-size: 21px;
+}
+
+.home-posts > h2::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.page-header {
+  margin-block: clamp(22px, 4vw, 44px) 18px;
+}
+
+.page-header h1,
+.post-title {
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  letter-spacing: -0.035em;
+}
+
+.post-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding-block: 19px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header + .post-list .post-list-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.post-list-title {
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.35;
+}
+
+.post-list-title a:hover,
+.archive-entry a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.post-list time,
+.post-meta time {
+  color: var(--secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-list-summary {
+  grid-column: 1 / -1;
+  color: var(--content);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.post-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.post-list-item .post-labels {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.post-labels a,
+.terms-tags a,
+[data-theme] .terms-tags a:active {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.post-labels a {
+  font-size: 13px;
+}
+
+.post-labels a:hover,
+.terms-tags a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.terms-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.terms-tags li {
+  margin: 0;
+}
+
+.terms-tags a {
+  padding: 7px 12px;
+  font-size: 16px;
+}
+
+.pagination {
+  margin-top: 20px;
+}
+
+.post-single {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
+
+.post-header {
+  margin: clamp(22px, 4vw, 44px) 0 24px;
+}
+
+.post-header .post-description {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.post-header .post-meta,
+.post-header .post-labels {
+  margin-top: 9px;
+}
 
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  opacity: 0.85;
+  align-items: baseline;
+  gap: 6px;
 }
 
-.post-meta a {
-  text-decoration: none;
-}
-.post-meta a:hover {
-  text-decoration: underline;
+.article-cover {
+  margin-bottom: 22px;
 }
 
-/* =========================
-   Home Hero (bring back)
-   ========================= */
-
-/* 背景网格（可选，想要更克制可以删掉这一段） */
-.hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: center;
-}
-
-.hero {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 4rem 1.2rem 1.5rem;
-  display: flex;
-  gap: 3rem;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.hero-left {
-  flex: 1.2;
-  min-width: 320px;
-}
-
-.hero-greet {
-  font-size: 1.1rem;
-  opacity: 0.75;
-  margin-bottom: 0.5rem;
-}
-
-.hero-title {
-  font-size: 3.5rem;
-  line-height: 1.05;
-  margin: 0 0 1rem;
-}
-
-.hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  opacity: 0.9;
-  margin: 0 0 1rem;
-}
-
-.hero-icons {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin: 0.75rem 0 1.25rem;
-}
-
-.hero-icon {
-  font-size: 0.95rem;
-  opacity: 0.85;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-.hero-icon:hover {
-  opacity: 1;
-  border-bottom-color: currentColor;
-}
-
-.hero-cta {
-  display: inline-block;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,.18);
-  opacity: 0.9;
-}
-.hero-cta:hover { opacity: 1; }
-
-.hero-right {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hero-photo {
-  width: min(420px, 38vw);
-  aspect-ratio: 1 / 1;
-  border-radius: 28px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.14);
-}
-
-.hero-photo img {
+.article-cover img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 2.25;
+  border-radius: 14px;
   object-fit: cover;
-  display: block;
 }
 
-/* 手机端：上下排 */
-@media (max-width: 860px) {
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 2.5rem;
+.post-single .toc,
+[data-theme="dark"] .post-single .toc {
+  margin-bottom: 22px;
+  padding: 9px 13px;
+  border-color: var(--border);
+  border-radius: 9px;
+  background: var(--entry);
+  font-size: 15px;
+}
+
+.toc details summary {
+  width: fit-content;
+  margin-inline-start: 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.toc .inner {
+  margin: 7px 0 0;
+  padding-inline: 20px 0;
+}
+
+.post-content {
+  margin-block: 25px 34px;
+  font-size: clamp(16px, 2.4vw, 18px);
+  line-height: 1.88;
+}
+
+.post-content h2 {
+  margin-block: 34px 16px;
+  font-size: clamp(24px, 4vw, 30px);
+}
+
+.post-content h3 {
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+.post-content blockquote {
+  padding: 9px 15px;
+  border-inline-start-color: var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+}
+
+.post-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content hr {
+  height: 1px;
+  background: var(--border);
+}
+
+.post-content a {
+  color: var(--accent);
+}
+
+.archive-year {
+  margin-top: 24px;
+}
+
+.archive-year:not(:last-of-type) {
+  border-bottom-width: 1px;
+}
+
+.archive-month {
+  gap: 0 22px;
+}
+
+.archive-month-header {
+  flex: 0 0 110px;
+  width: auto;
+  margin-block: 13px 4px;
+  color: var(--secondary);
+  font-size: 16px;
+}
+
+.archive-entry {
+  margin: 5px 0 12px;
+  padding: 0;
+}
+
+.archive-entry-title {
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .nav {
+    min-height: 59px;
+    line-height: 1.2;
   }
-  .hero-right {
-    width: 100%;
-    justify-content: flex-start;
+
+  .logo,
+  #menu {
+    min-height: 44px;
+    align-items: center;
   }
-  .hero-title { font-size: 2.8rem; }
-  .hero-photo {
-    width: 320px;
-    max-width: 92vw;
+
+  .logo {
+    margin-inline-end: 0;
+  }
+
+  #menu {
+    flex-wrap: wrap;
+    margin-inline-start: 10px;
+  }
+
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 16px 30px;
+  }
+
+  .home-art {
+    justify-self: start;
+    width: min(100%, 230px);
+    border-radius: 18px;
+  }
+
+  .home-art img {
+    border-radius: 10px;
+  }
+
+  .home-actions {
+    margin-top: 15px;
+  }
+
+  .post-list-item {
+    gap: 5px 10px;
+    padding-block: 16px;
+  }
+
+  .article-cover img {
+    aspect-ratio: 1.7;
   }
 }
 
-.hero-icons {
-  display: flex;
-  gap: 0.9rem;
-  align-items: center;
+@media (max-width: 768px) {
+  .archive-month-header {
+    flex-basis: auto;
+  }
 }
 
-.hero-icon {
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  opacity: 0.75;
-  transition: opacity .2s ease, transform .2s ease;
-}
+@media (max-width: 365px) {
+  .logo a {
+    font-size: 20px;
+  }
 
-.hero-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
-}
+  #menu {
+    gap: 9px;
+  }
 
-.hero-icon:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-}
+  #menu a {
+    font-size: 14px;
+  }
 
-/* =========================
-   Posts list: rounded cards (no images)
-   ========================= */
-
-.p-cards {
-  margin-top: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.p-card {
-  border-radius: 16px;
-  padding: 1rem 1.1rem;
-  border: 1px solid rgba(0,0,0,.10);
-  background: rgba(0,0,0,.06);
-}
-
-.dark .p-card {
-  border-color: rgba(255,255,255,.12);
-  background: rgba(255,255,255,.04);
-}
-
-.p-title {
-  margin: 0 0 .35rem;
-  line-height: 1.2;
-}
-
-.p-title a {
-  text-decoration: none;
-}
-
-.p-title a:hover {
-  text-decoration: underline;
-}
-
-.p-meta {
-  font-size: .92rem;
-  opacity: .8;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  align-items: center;
-  margin-bottom: .55rem;
-}
-
-.p-desc {
-  margin: 0;
-  line-height: 1.7;
-  opacity: .9;
-}
-
-/* hover 更有“卡片感”但保持克制 */
-.p-card:hover {
-  border-color: rgba(255,255,255,.18);
-}
-.dark .p-card:hover {
-  border-color: rgba(255,255,255,.20);
-}
-
-/* === Full-page grid background (real background) + fade === */
-
-/* 让 body 成为背景挂载点 */
-body {
-  position: relative;
-}
-
-/* 1) 格子层：铺满全屏 */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  /* 两组线：横+竖 */
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-
-  /* 格子大小：想更密就调小 */
-  background-size: 48px 48px;
-
-  /* 整体透明度 */
-  opacity: 0.35;
-}
-
-/* 2) 渐隐层：让“中间主要内容区域”更干净（慢慢消失） */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  /* 关键：用径向渐变做“中心淡掉”的遮罩 */
-  background: radial-gradient(
-    circle at 35% 22%,          /* 渐隐中心位置（偏左上更像你图2） */
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.85) 18%,
-    rgba(0, 0, 0, 0.35) 42%,
-    rgba(0, 0, 0, 0.00) 70%
-  );
-}
-
-/* 3) 确保页面内容在背景上面 */
-.main,
-.header,
-.footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* 4) 深色模式/浅色模式分别调一下（PaperMod 常用 data-theme） */
-[data-theme="light"] body::before {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-  opacity: 0.22;
-}
-
-[data-theme="light"] body::after {
-  background: radial-gradient(
-    circle at 35% 22%,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.85) 18%,
-    rgba(255, 255, 255, 0.35) 42%,
-    rgba(255, 255, 255, 0.00) 70%
-  );
-}
-/* 关掉主页 hero 容器自己画的格子（避免和全屏格子叠加） */
-.hero-grid-bg {
-  background: transparent !important;
-}
-
-/* hero 区域的渐隐遮罩（让标题/简介附近干净） */
-.hero-grid-bg {
-  position: relative;
-}
-
-/* 覆盖在 hero 上的遮罩层 */
-.hero-grid-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-
-  /* 这里用你当前主题背景色“擦掉格子”，实现渐隐 */
-  background: radial-gradient(
-    circle at 35% 25%,
-    rgba(18, 18, 18, 0.92) 0%,
-    rgba(18, 18, 18, 0.85) 18%,
-    rgba(18, 18, 18, 0.35) 45%,
-    rgba(18, 18, 18, 0.00) 70%
-  );
-}
-
-/* 确保 hero 内容在遮罩之上 */
-.hero {
-  position: relative;
-  z-index: 1;
+  .home-art {
+    width: min(100%, 200px);
+  }
 }

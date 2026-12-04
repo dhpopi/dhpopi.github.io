@@ -1,5 +1,6 @@
 ---
 title: "关于"
+description: "多伦多 · 电气工程研究生"
 toc: false
 ---
 

@@ -8,7 +8,7 @@ toc: true
 abstract: "一个还算平稳的本命年"
 cover:
   image: "/images/covers/2025-review.jpg"
-  alt: "2025 年终总结"
+  alt: "日落时分，电车轨道沿城市街道伸向远处"
 ---
 
 

@@ -1,0 +1,23 @@
+{{- $cover := .Params.cover | default dict -}}
+{{- with or .Params.featured $cover.image }}
+  {{- $path := strings.TrimPrefix "/" . -}}
+  {{- $image := or ($.Resources.Get $path) (resources.Get $path) -}}
+  <figure class="article-cover">
+    {{- if and $image (in (slice "jpeg" "png" "webp") $image.MediaType.SubType) }}
+      {{- $width := int (math.Min 900 $image.Width) -}}
+      {{- $default := $image.Resize (printf "%dx webp q80" $width) -}}
+      {{- $srcset := slice -}}
+      {{- range (slice 480 $width 1440) | uniq -}}
+        {{- if le . $image.Width -}}
+          {{- $variant := $image.Resize (printf "%dx webp q80" .) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+        {{- end -}}
+      {{- end }}
+      <img src="{{ $default.RelPermalink }}" width="{{ $default.Width }}" height="{{ $default.Height }}" alt="{{ $cover.alt | default "" }}"
+        srcset="{{ delimit $srcset ", " }}"
+        sizes="(max-width: 450px) calc(100vw - 36px), (max-width: 784px) 92vw, 720px">
+    {{- else }}
+      <img src="{{ . | relURL }}" alt="{{ $cover.alt | default "" }}">
+    {{- end }}
+  </figure>
+{{- end }}

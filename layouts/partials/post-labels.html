@@ -1,0 +1,7 @@
+{{ with .GetTerms "tags" }}
+  <ul class="post-labels" aria-label="文章标签">
+    {{ range . }}
+      <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="post-description">{{ . | markdownify }}</p>{{ end }}
+  </header>
+  {{ if and .Content (ne .Section "posts") }}
+    <div class="post-content">{{ .Content }}</div>
+  {{ end }}
+  {{ partial "post-list.html" (.Paginate (union .RegularPages .Sections)) }}
+{{ end }}

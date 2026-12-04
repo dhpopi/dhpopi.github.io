@@ -1,5 +1,7 @@
 baseURL = "https://dhpopi.github.io/"
-languageCode = "zh-cn"
+languageCode = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
 title = "dhpopi"
 theme = "PaperMod"
 enableRobotsTXT = true
@@ -15,39 +17,34 @@ enableRobotsTXT = true
   disableThemeToggle = false
 
   ShowReadingTime = true
+  DateFormat = "2006-01-02"
   ShowBreadCrumbs = false
   ShowPostNavLinks = true
   ShowShareButtons = false
   ShowCodeCopyButtons = true
-  disableSpecial1stPost = true   # 首页不要“首篇特殊展示”，更克制
-  hideSummary = true             # 列表不显示摘要（更像 diygod）
-
   showtoc = true
   tocopen = false
   mainSections = ["posts"]
 
-
-  # 首页顶部简介块（极简）
-  [params.homeInfoParams]
-    Title = "dhpopi"
-    Content = "一只留学PY的苦中作乐罢了"
-
-  # 社交链接（可增删）
   [[params.socialIcons]]
     name = "github"
+    title = "GitHub"
     url = "https://github.com/dhpopi"
 
   [[params.socialIcons]]
     name = "bilibili"
+    title = "哔哩哔哩"
     url = "https://space.bilibili.com/17078573"
 
   [[params.socialIcons]]
     name = "steam"
+    title = "Steam"
     url = "https://steamcommunity.com/profiles/76561198963105829/"
 
   [[params.socialIcons]]
-    name = "outlook"
-    url = "francis.guo@mail.utoronto.ca"
+    name = "email"
+    title = "电子邮件"
+    url = "mailto:francis.guo@mail.utoronto.ca"
 
   # 顶部菜单（极简导航）
   [[menu.main]]
@@ -69,3 +66,11 @@ enableRobotsTXT = true
     name = "关于"
     url = "/about/"
     weight = 4
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+[[module.mounts]]
+  source = "static/images/covers"
+  target = "assets/images/covers"

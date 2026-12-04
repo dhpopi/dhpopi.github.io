@@ -1,0 +1,21 @@
+<div class="post-list">
+  {{ range .Pages }}
+    <article class="post-list-item">
+      <h2 class="post-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ end }}
+      {{ with or .Params.abstract .Summary }}
+        <p class="post-list-summary">{{ . | plainify | htmlUnescape | truncate 140 }}</p>
+      {{ end }}
+      {{ partial "post-labels.html" . }}
+    </article>
+  {{ end }}
+</div>
+
+{{ if gt .TotalPages 1 }}
+  <nav class="pagination" aria-label="文章分页">
+    {{ if .HasPrev }}<a class="prev" href="{{ .Prev.URL }}">← {{ i18n "prev_page" }}</a>{{ end }}
+    {{ if .HasNext }}<a class="next" href="{{ .Next.URL }}">{{ i18n "next_page" }} →</a>{{ end }}
+  </nav>
+{{ end }}

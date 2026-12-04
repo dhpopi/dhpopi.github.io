@@ -1,73 +1,32 @@
 {{ define "main" }}
-
-<div class="hero-grid-bg">
-  <section class="hero">
-    <div class="hero-left">
-      <div class="hero-greet">Hi,</div>
-      <h1 class="hero-title">{{ site.Title }}</h1>
-      <p class="hero-desc">一只留学PY的苦中作乐罢了。<br/>还在到处寻找下一顿的面包。</p>
-
-      <div class="hero-icons">
-        {{ range site.Params.socialIcons }}
-            <a class="hero-icon"
-            href="{{ .url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="{{ .name }}">
-            {{ partial "svg.html" (dict "name" .name) }}
-            </a>
-        {{ end }}
-        </div>
-
-
-      <a class="hero-cta" href="#posts">我写的文章 ↓</a>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-intro">
+      <p class="home-greeting">Hi,</p>
+      <h1 id="home-title">{{ site.Title }}</h1>
+      <p class="home-description">一只留学PY的苦中作乐罢了。<br>还在到处寻找下一顿的面包。</p>
+      <div class="home-actions">
+        <a class="home-cta" href="#posts">我写的文章 <span aria-hidden="true">↓</span></a>
+        <ul class="home-socials" aria-label="社交与联系">
+          {{ range site.Params.socialIcons }}
+            {{ $label := .title | default .name }}
+            <li>
+              <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                {{ partial "svg.html" (dict "name" .name) }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
     </div>
 
-    <div class="hero-right">
-      <div class="hero-photo">
-        <img src="/images/hero.png" alt="hero" />
-      </div>
+    <div class="home-art">
+      <img src="{{ "images/hero.png" | relURL }}" width="382" height="382" alt="戴眼镜、抱着笔记本电脑的浣熊">
     </div>
   </section>
-</div>
 
-<div id="posts"></div>
-
-<section class="home-posts">
   {{ $pages := where site.RegularPages "Section" "posts" }}
-  {{ $paginator := .Paginate $pages }}
-
-  {{ range $paginator.Pages }}
-    <article class="home-post">
-      <h2 class="home-post-title">
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </h2>
-
-      <div class="home-post-meta">
-        <time datetime="{{ .Date }}">{{ .Date.Format "2006-01-02" }}</time>
-        {{ with .Params.tags }}
-          <span> · </span>
-          {{ range $i, $t := . }}
-            {{ if $i }}, {{ end }}
-            <a href="{{ printf "/tags/%s/" ($t | urlize) | relURL }}">#{{ $t }}</a>
-          {{ end }}
-        {{ end }}
-      </div>
-
-      {{ with .Params.abstract }}
-        <p class="home-post-summary">{{ . }}</p>
-      {{ else }}
-        {{ with .Summary }}
-          <p class="home-post-summary">{{ . | plainify | truncate 120 }}</p>
-        {{ end }}
-      {{ end }}
-    </article>
-  {{ end }}
-
-  <nav class="home-pagination">
-    {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">← 上一页</a>{{ end }}
-    {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页 →</a>{{ end }}
-  </nav>
-</section>
-
+  <section class="home-posts" id="posts" aria-labelledby="latest-posts">
+    <h2 id="latest-posts">最新文章</h2>
+    {{ partial "post-list.html" (.Paginate $pages) }}
+  </section>
 {{ end }}
