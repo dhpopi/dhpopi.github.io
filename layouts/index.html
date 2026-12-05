@@ -1,8 +1,9 @@
 {{ define "main" }}
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-intro">
-      <p class="home-greeting">Hi,</p>
+      <p class="home-greeting">你好，我是</p>
       <h1 id="home-title">{{ site.Title }}</h1>
+      <p class="home-role">多伦多 · 电气工程研究生</p>
       <p class="home-description">一只留学PY的苦中作乐罢了。<br>还在到处寻找下一顿的面包。</p>
       <div class="home-actions">
         <a class="home-cta" href="#posts">我写的文章 <span aria-hidden="true">↓</span></a>
@@ -19,16 +20,19 @@
       </div>
     </div>
 
-    <div class="home-art">
-      <div class="home-art-image">
-        <img src="{{ "images/hero.png" | relURL }}" width="382" height="382" alt="戴眼镜、抱着笔记本电脑的浣熊">
-      </div>
-    </div>
+    <figure class="home-art">
+      <img src="{{ "images/hero-portrait.webp" | relURL }}" width="960" height="960" alt="dhpopi 的动漫肖像，留着短发，戴黑框眼镜，穿灰紫色立领外套" fetchpriority="high">
+    </figure>
   </section>
 
   {{ $pages := where site.RegularPages "Section" "posts" }}
   <section class="home-posts" id="posts" aria-labelledby="latest-posts">
-    <h2 id="latest-posts">最新文章</h2>
+    <div class="home-posts-heading">
+      <h2 id="latest-posts">最新文章</h2>
+      {{ with site.GetPage "/posts" }}
+        <a href="{{ .RelPermalink }}">全部文章 <span aria-hidden="true">↗</span></a>
+      {{ end }}
+    </div>
     {{ partial "post-list.html" (.Paginate $pages) }}
   </section>
 {{ end }}
